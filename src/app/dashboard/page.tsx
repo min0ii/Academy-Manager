@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
-import { Users, LayoutGrid, ChevronRight } from 'lucide-react'
-import { supabase } from '@/lib/supabase'
+import { Users, LayoutGrid, ChevronRight, BookOpenCheck } from 'lucide-react'
+import { supabase, FOREST_URL } from '@/lib/supabase'
 import { useAcademy } from '@/lib/academy-context'
 import { todayKST } from '@/lib/date'
 import { PageLoading } from '@/components/Skeleton'
@@ -143,6 +143,23 @@ export default function DashboardPage() {
           <p className="text-3xl font-bold text-slate-800">{stats.classCount}<span className="text-base font-normal text-slate-500 ml-1">개</span></p>
         </div>
       </div>
+
+      {/* 기출 해설 사이트 바로가기 (새 탭, 같은 로그인) */}
+      <a
+        href={FOREST_URL}
+        target="_blank"
+        rel="noopener"
+        className="flex items-center gap-4 bg-gradient-to-br from-emerald-700 to-teal-700 rounded-2xl p-5 text-white hover:opacity-95 transition-opacity group"
+      >
+        <div className="p-2.5 bg-white/15 rounded-xl flex-shrink-0">
+          <BookOpenCheck size={22} />
+        </div>
+        <div className="flex-1 min-w-0">
+          <p className="font-bold">평가원 기출 해설</p>
+          <p className="text-sm text-emerald-100 mt-0.5">학년도·시험·번호로 손풀이 해설을 찾고, 해설을 올릴 수 있어요</p>
+        </div>
+        <ChevronRight size={20} className="text-emerald-200 group-hover:translate-x-0.5 transition-transform flex-shrink-0" />
+      </a>
 
       {/* 시험 모아보기 위젯 */}
       <ExamGroupWidget />

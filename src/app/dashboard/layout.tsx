@@ -5,9 +5,9 @@ import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import {
   LayoutDashboard, Users, LayoutGrid,
-  BarChart2, BookOpen, Settings, LogOut, Menu, X, UsersRound,
+  BarChart2, BookOpen, Settings, LogOut, Menu, X, UsersRound, BookOpenCheck, ExternalLink,
 } from 'lucide-react'
-import { supabase } from '@/lib/supabase'
+import { supabase, FOREST_URL } from '@/lib/supabase'
 import { signOut } from '@/lib/auth'
 import { AcademyContext, type AcademyCtx } from '@/lib/academy-context'
 
@@ -115,6 +115,18 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
             </Link>
           )
         })}
+        {/* 기출 해설 사이트 (새 탭, 같은 로그인) */}
+        <a
+          href={FOREST_URL}
+          target="_blank"
+          rel="noopener"
+          onClick={() => setMobileOpen(false)}
+          className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-emerald-700 hover:bg-emerald-50 transition-colors"
+        >
+          <BookOpenCheck size={18} />
+          기출 해설
+          <ExternalLink size={13} className="ml-auto text-emerald-400" />
+        </a>
       </nav>
 
       {/* 하단 */}

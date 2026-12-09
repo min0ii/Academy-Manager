@@ -2,12 +2,12 @@
 
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { supabase } from '@/lib/supabase'
+import { supabase, FOREST_URL } from '@/lib/supabase'
 import {
   Home, Calendar, BarChart2, LogOut,
   GraduationCap, User, ChevronLeft, ChevronRight,
   KeyRound, Eye, EyeOff, X, Check, FileText, ClipboardList, Settings, ShieldQuestion, Clock, Heart, Skull, ChevronDown, ChevronUp,
-  HelpCircle, Send,
+  HelpCircle, Send, BookOpenCheck,
 } from 'lucide-react'
 import ExamTab from './ExamTab'
 import { PageLoading, ListSkeleton, RowsSkeleton } from '@/components/Skeleton'
@@ -788,6 +788,23 @@ export default function StudentPage() {
                 </div>
               )
             })()}
+
+            {/* 기출 해설 사이트 배너 (새 탭, 같은 로그인) */}
+            <a
+              href={FOREST_URL}
+              target="_blank"
+              rel="noopener"
+              className="flex items-center gap-3 bg-gradient-to-br from-emerald-700 to-teal-700 rounded-2xl px-4 py-3.5 text-white active:opacity-90 transition-opacity"
+            >
+              <div className="p-2 bg-white/15 rounded-xl flex-shrink-0">
+                <BookOpenCheck size={20} />
+              </div>
+              <div className="flex-1 min-w-0">
+                <p className="font-bold text-sm">평가원 기출 해설 보기</p>
+                <p className="text-xs text-emerald-100 mt-0.5">모르는 기출 문제, 번호로 해설 찾기</p>
+              </div>
+              <ChevronRight size={18} className="text-emerald-200 flex-shrink-0" />
+            </a>
 
             {/* 빌보드 */}
             {livesEnabled && billboardEnabled && billboardLoaded && (

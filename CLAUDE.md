@@ -67,6 +67,11 @@
 - 내부적으로 `{전화번호숫자}@academy.local` 형식의 이메일로 Supabase Auth 사용
 - `src/lib/auth.ts`: `phoneToEmail()`, `formatPhone()`, `signIn()`, `signUp()`, `signOut()`, `getProfile()`
 - `src/lib/supabase.ts`: anon key 클라이언트 (브라우저용, auth 전용)
+- **로그인 공유 (2026-12-09)**: `supabase.ts`는 `@supabase/ssr`의 `createBrowserClient`로 로그인 정보를
+  `.linkademy.space` 공유 쿠키에 저장한다 → 기출 해설 사이트(https://forest.linkademy.space, 별도 저장소
+  `forest-math-bank`)도 자동 로그인, 로그아웃도 함께. 예전 localStorage 로그인은 첫 접속 때 쿠키로 옮겨 담는다.
+  쿠키 이름·규칙을 바꾸면 forest-math-bank `src/lib/client.ts`도 같이 바꿀 것.
+- 기출 해설 바로가기: 선생님 왼쪽 메뉴·대시보드 카드, 학생 홈 배너 (`FOREST_URL`, 새 탭)
 - **모든 데이터 API**: `SUPABASE_SERVICE_ROLE_KEY` 사용 (RLS 우회, 서버 전용)
 - **자동 로그인**: 기존 세션이 있으면 로그인 화면을 건너뛰고 자동 이동
 
