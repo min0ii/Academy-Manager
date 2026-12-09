@@ -155,8 +155,8 @@ export default function DashboardPage() {
           <BookOpenCheck size={22} />
         </div>
         <div className="flex-1 min-w-0">
-          <p className="font-bold">평가원 기출 해설</p>
-          <p className="text-sm text-emerald-100 mt-0.5">학년도·시험·번호로 손풀이 해설을 찾고, 해설을 올릴 수 있어요</p>
+          <p className="font-bold">기출 해설</p>
+          <p className="text-sm text-emerald-100 mt-0.5">평가원·교육청·사관학교·경찰대 기출의 손풀이 해설을 번호로 찾고, 올릴 수 있어요</p>
         </div>
         <ChevronRight size={20} className="text-emerald-200 group-hover:translate-x-0.5 transition-transform flex-shrink-0" />
       </a>

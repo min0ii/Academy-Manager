@@ -800,8 +800,8 @@ export default function StudentPage() {
                 <BookOpenCheck size={20} />
               </div>
               <div className="flex-1 min-w-0">
-                <p className="font-bold text-sm">평가원 기출 해설 보기</p>
-                <p className="text-xs text-emerald-100 mt-0.5">모르는 기출 문제, 번호로 해설 찾기</p>
+                <p className="font-bold text-sm">기출 해설 보기</p>
+                <p className="text-xs text-emerald-100 mt-0.5">평가원·교육청·사관학교·경찰대 기출, 번호로 해설 찾기</p>
               </div>
               <ChevronRight size={18} className="text-emerald-200 flex-shrink-0" />
             </a>
